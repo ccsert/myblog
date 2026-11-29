@@ -1,11 +1,11 @@
 /**
  * 站点可公开内容的单一事实源。
  *
- * GitHub 项目事实于 2026-10-22 从公开仓库、Release 与 README 核验；知识主题来自
+ * GitHub 项目事实于 2026-11-29 从公开仓库、Release 与 README 核验；知识主题来自
  * 私有 LLM Wiki 的只读查询，只保留可公开的高层概念、证据边界与外部来源。
  */
 
-export const PUBLIC_EVIDENCE_CHECKED_AT = '2026-10-22';
+export const PUBLIC_EVIDENCE_CHECKED_AT = '2026-11-29';
 
 export const SITE_CONFIG = {
   domain: 'me.ccsert.top',
@@ -75,7 +75,7 @@ export const PORTFOLIO_PROJECTS = [
     status: 'active',
     stage: 'Public repository',
     stack: ['TypeScript', 'OpenCode', 'Gitea Actions', 'Docker'],
-    updated: '2026-10-23',
+    updated: '2026-11-21',
     evidence: [
       { label: 'Trigger', value: '/oc · /opencode' },
       { label: 'Review', value: 'Incremental + inline' },
@@ -84,26 +84,26 @@ export const PORTFOLIO_PROJECTS = [
   },
   {
     id: 'PROJ-002',
-    slug: 'artifact-gateway',
-    title: 'Artifact Gateway',
-    repositoryUrl: 'https://github.com/ccsert/artifact-gateway',
-    description: '轻量的制品仓库：PostgreSQL 管状态，S3 兼容存储放文件，客户端照常走原生协议。',
-    overview: '同一个 Go 程序既能单节点运行，也能拆成 API、scheduler 和 worker 三种角色；除了 PostgreSQL 和对象存储，不再需要 Redis 或消息队列。OCI、Maven、npm、PyPI、Go、Conan、Cargo 和 Raw 都走各自的原生协议，不必改用统一的上传接口。',
+    slug: 'arka',
+    title: 'Arka',
+    repositoryUrl: 'https://github.com/ccsert/arka',
+    description: '单二进制通用制品库：格式无关的 Go 微内核，原生承接 26 种包协议，平滑替代 Nexus 3。',
+    overview: 'Arka 用单个 Go 静态二进制与 PostgreSQL 16 替代动辄数 GB 的 JVM 制品库：格式无关的微内核通过 SPI 接入 26 种包格式，S3 / RustFS / Azure Blob 与本地文件系统支持零拷贝下载卸载，内嵌 React 19 管理台与独立 Syft + Grype 扫描器，并自带零停机 Nexus 3 迁移与对账引擎。',
     capabilities: [
-      '支持 Hosted、Proxy、Group 三种仓库形态',
-      '锁、租约、审计和后台任务都交给 PostgreSQL 协调',
-      '制品校验后写入 S3 兼容存储，写入后不再改变',
-      '已支持、预览中和计划中的协议分开标注，不混着说',
+      '26 种包格式全部实现 Hosted、Proxy、Group，26/26 官方客户端实测通过',
+      '锁、异步任务、LISTEN/NOTIFY 失效广播与全文检索全部收敛在 PostgreSQL 16',
+      '支持 S3 / RustFS 302 预签名卸载、Azure Blob 与 X-Accel-Redirect 零拷贝分发',
+      '内置 Nexus 3 预检、断点同步与 SHA-256 对账，附带离线 Syft / Grype 扫描隔离',
     ],
     status: 'released',
-    stage: 'Early release · v0.9.0',
-    caseStudy: '/work/artifact-gateway',
-    stack: ['Go', 'PostgreSQL', 'S3', 'React'],
-    updated: '2026-10-22',
+    stage: 'Release candidate · v1.0.0-rc.2',
+    caseStudy: '/work/arka',
+    stack: ['Go', 'PostgreSQL', 'S3 / RustFS', 'React'],
+    updated: '2026-11-29',
     evidence: [
-      { label: 'Release', value: 'v0.9.0' },
-      { label: 'Protocols', value: '8 + APT / NuGet preview' },
-      { label: 'License', value: 'MIT' },
+      { label: 'Release', value: 'v1.0.0-rc.2' },
+      { label: 'Formats', value: '26 / 26 CLIs verified' },
+      { label: 'License', value: 'Apache-2.0' },
     ],
   },
   {
@@ -229,9 +229,9 @@ export const KNOWLEDGE_SIGNALS = [
  * “最近在做”。非公开工作只写方向，不写项目或单位名称；更新时同步修改月份。
  */
 export const NOW = {
-  updated: '2026-10',
+  updated: '2026-11',
   items: [
-    { kind: '开源', text: 'Artifact Gateway 往 1.0 走：v0.9 加入了 Cargo，APT 和 NuGet 还在预览。' },
+    { kind: '开源', text: 'Arka 推进 1.0 GA：26 种格式全部通过原生客户端矩阵，v1.0.0-rc.2 已附带多架构镜像、Helm Chart 与离线验签。' },
     { kind: '工作', text: '企业 Agent 平台：让任务可靠地执行和回调，中断之后还能接着跑。' },
     { kind: '工作', text: '研发交付流水线：多平台构建，用源码 SHA 和镜像摘要对上每一个版本。' },
   ],

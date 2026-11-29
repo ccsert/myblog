@@ -149,7 +149,7 @@ const VIRTUAL_FILE_SYSTEM: Record<string, VirtualEntry> = {
       '',
       `${PORTFOLIO_PROJECTS.length} public systems · ${KNOWLEDGE_SIGNALS.length} public-safe knowledge signals`,
       '',
-      'Try `open projects/artifact-gateway.md`, `cd knowledge`, `search protocol`, or `help`.',
+      'Try `open projects/arka.md`, `cd knowledge`, `search protocol`, or `help`.',
     ].join('\n'),
   },
   [`${HOME_DIRECTORY}/about.txt`]: {

@@ -7,19 +7,19 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ARCHIVE_ENTRIES, archiveEntryHref, findArchiveEntry } from '@/app/lib/archive/catalog';
 import { PUBLIC_EVIDENCE_CHECKED_AT, SITE_CONFIG } from '@/app/lib/content/portfolio';
 import ArchiveReader from './ArchiveReader';
-import { DocumentDemo, DocumentTeaser, GatewayDemo, ProtocolTeaser, ReviewDemo, ReviewTeaser, TerminalDemo } from './ProjectDemos';
+import { ArkaDemo, DocumentDemo, DocumentTeaser, ProtocolTeaser, ReviewDemo, ReviewTeaser, TerminalDemo } from './ProjectDemos';
 import DecryptedText from '@/app/components/ui/DecryptedText';
 import styles from './Playground.module.css';
 
 const PROJECTS = [
   { slug: 'omz-pm', name: 'omz-pm', category: 'DEVELOPER TOOLS', description: '先试一套，让终端有你的样子。', compactDescription: '', Demo: TerminalDemo, Teaser: null },
   { slug: 'DocBabel', name: 'DocBabel', category: '文档与翻译工具', description: '文字换一种语言，阅读保持连贯。', compactDescription: '让技术文档跨越语言。', Demo: DocumentDemo, Teaser: DocumentTeaser },
-  { slug: 'artifact-gateway', name: 'Artifact Gateway', category: '包与制品网关', description: '一个入口，继续用你熟悉的命令。', compactDescription: '统一的制品访问层。', Demo: GatewayDemo, Teaser: ProtocolTeaser },
+  { slug: 'arka', name: 'Arka', category: '通用制品库 · 26 种格式', description: '一个入口，继续用你熟悉的命令。', compactDescription: '统一微内核，原生协议访问。', Demo: ArkaDemo, Teaser: ProtocolTeaser },
   { slug: 'opencode-review-gitea', name: 'OpenCode Review', category: '代码协作与评审', description: '好的反馈，就留在代码发生的地方。', compactDescription: '让评审回到代码本身。', Demo: ReviewDemo, Teaser: ReviewTeaser },
 ] as const;
 
 const NOTES = ARCHIVE_ENTRIES.filter(entry => entry.kind === 'note');
-const SHORT_NAMES = ['omz-pm', 'DocBabel', 'Gateway', 'Review'];
+const SHORT_NAMES = ['omz-pm', 'DocBabel', 'Arka', 'Review'];
 
 function HeadingText({ project }: { project: typeof PROJECTS[number] }) {
   return <><span className={styles.category}>{project.category}</span><span className={styles.projectTitle}>{project.name}</span></>;

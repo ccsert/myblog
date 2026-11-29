@@ -8,7 +8,7 @@ const voiceNote = KNOWLEDGE_SIGNALS.find(note => note.slug === 'voice-turns')!;
 const EXPERIMENTS = [
   { slug: 'omz-pm', name: 'omz-pm', action: '换个终端主题' },
   { slug: 'DocBabel', name: 'DocBabel', action: '对照两种语言' },
-  { slug: 'artifact-gateway', name: 'Gateway', action: '跟随一次请求' },
+  { slug: 'arka', name: 'Arka', action: '跟随一次请求' },
   { slug: 'opencode-review-gitea', name: 'Review', action: '试一次代码审查' },
 ] as const;
 const TRAILS = [

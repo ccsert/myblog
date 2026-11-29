@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${SITE_CONFIG.url}/work/artifact-gateway`,
+      url: `${SITE_CONFIG.url}/work/arka`,
       lastModified: latestProjectUpdate,
       changeFrequency: 'monthly',
       priority: 0.7,

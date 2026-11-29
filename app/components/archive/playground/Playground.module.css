@@ -38,7 +38,7 @@
 .panel { container-type: inline-size; position: relative; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 36px 28px 18px; scroll-margin-top: 12px; }
 .panel[data-project='omz-pm'] { background: #dfff63; }
 .panel[data-project='DocBabel'] { background: #c7baf1; }
-.panel[data-project='artifact-gateway'] { background: #f4f1e9; }
+.panel[data-project='arka'] { background: #f4f1e9; }
 .panel[data-project='opencode-review-gitea'] { background: #ff5834; }
 .panel[data-active='true'] { padding-inline: 42px; }
 .panelHeader { flex: 0 0 auto; }
@@ -50,7 +50,7 @@
 .projectTitle { display: block; font-size: clamp(25px, 17.1cqw, 36px); letter-spacing: -.055em; margin-top: 20px; min-height: 62px; overflow-wrap: normal; text-wrap: balance; }
 .panel[data-active='true'] .projectTitle { font-size: clamp(70px, 18cqw, 112px); margin-top: 22px; min-height: 0; line-height: 1; text-wrap: initial; letter-spacing: -.075em; }
 .panel[data-project='omz-pm'][data-active='true'] .projectTitle { font-family: 'Arial Black', var(--font-inter), sans-serif; font-size: clamp(100px, 25.5cqw, 166px); font-weight: 900; letter-spacing: -.085em; line-height: 1.02; margin: -14px 0 0 -5px; }
-.panel[data-project='artifact-gateway'][data-active='true'] .projectTitle, .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: clamp(52px, 13.6cqw, 86px); max-width: 510px; }
+.panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: clamp(52px, 13.6cqw, 86px); max-width: 510px; }
 .projectDescription { font-size: 13px; line-height: 1.65; min-height: 45px; margin-top: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
 .panel[data-active='true'] .projectDescription { font-size: 18px; min-height: 0; margin-top: 12px; padding-bottom: 0; border: 0; }
 .experiment { flex: 1; min-width: 0; min-height: 0; margin: 22px -8px 16px; padding: 4px 8px; overflow: auto; scrollbar-width: thin; scrollbar-color: #11131250 transparent; }
@@ -186,8 +186,8 @@
 .reviewActions { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #fff2; font-size: 10px; padding: 10px 16px; color: #b8bcb6; }
 .reviewActions button { min-width: 36px; min-height: 36px; display: grid; place-items: center; border: 0; background: none; color: inherit; }
 @media (min-width: 1100px) {
-  .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle, .panel[data-project='artifact-gateway'][data-active='true'] .projectTitle { font-size: clamp(50px, 11.6cqw, 74px); }
-  .panel[data-project='opencode-review-gitea'] .launchArrow, .panel[data-project='artifact-gateway'] .launchArrow { width: 56px; height: 56px; }
+  .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: clamp(50px, 11.6cqw, 74px); }
+  .panel[data-project='opencode-review-gitea'] .launchArrow, .panel[data-project='arka'] .launchArrow { width: 56px; height: 56px; }
 }
 
 .notes { padding: 110px 60px 100px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 75px; border-top: 1px solid var(--rule); scroll-margin-top: 30px; }
@@ -253,7 +253,7 @@
   .mobileTabs button[aria-pressed='true'] { color: #111312; font-weight: 600; }
   .mobileTabs button[data-project='omz-pm'][aria-pressed='true'] { background: #dfff63; }
   .mobileTabs button[data-project='DocBabel'][aria-pressed='true'] { background: #c7baf1; }
-  .mobileTabs button[data-project='artifact-gateway'][aria-pressed='true'] { background: #e8e5db; }
+  .mobileTabs button[data-project='arka'][aria-pressed='true'] { background: #e8e5db; }
   .mobileTabs button[data-project='opencode-review-gitea'][aria-pressed='true'] { background: #ff5834; }
   .mobileTabs button:focus-visible { outline-offset: -3px; }
   .showcase { --panel-height: clamp(580px, calc(100svh - 264px), 780px); display: block; height: var(--panel-height); }
@@ -271,7 +271,7 @@
   .projectTitle { font-size: 32px; min-height: 0; margin-top: 10px; }
   .panel[data-active='true'] .projectTitle { font-size: 64px; margin-top: 12px; }
   .panel[data-project='omz-pm'][data-active='true'] .projectTitle { font-size: min(20cqw, 110px); margin-top: -8px; white-space: nowrap; }
-  .panel[data-project='artifact-gateway'][data-active='true'] .projectTitle, .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: min(11cqw, 64px); }
+  .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: min(11cqw, 64px); }
   .panel[data-active='true'] .projectDescription { font-size: 17px; }
   .terminal { font-size: 13px; padding: 25px; min-height: 305px; }
   .prompt { font-size: 12px; }
@@ -307,7 +307,7 @@
   .projectTitle { font-size: 30px; margin-top: 6px; }
   .panel[data-active='true'] .projectTitle { font-size: 18cqw; margin-top: 14px; }
   .panel[data-project='omz-pm'][data-active='true'] .projectTitle { font-size: 23cqw; margin-left: -2px; margin-top: 0; }
-  .panel[data-project='artifact-gateway'][data-active='true'] .projectTitle, .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: 14cqw; }
+  .panel[data-project='opencode-review-gitea'][data-active='true'] .projectTitle { font-size: 14cqw; }
   .panel[data-active='true'] .projectDescription { font-size: 14px; margin-top: 10px; }
   .category { font-size: 10px; }
   .terminal { min-height: 309px; padding: 19px 16px; font-size: 10px; line-height: 1.85; }

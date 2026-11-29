@@ -4,7 +4,7 @@ ccsert 的交互式个人站，展示开发者工具、AI 辅助工程、自托�
 
 - **首页 `/`**：终端工作台、主题切换、项目探索和随滚动定位的章节目录。
 - **个人实验场 `/archive`**：四个交互演示、项目与手记阅读器、关联阅读和阅读位置恢复。
-- **案例页 `/work/artifact-gateway`**：Artifact Gateway 的工程案例记录，从问题、约束到关键决策与验证方式。
+- **案例页 `/work/arka`**：Arka 的工程案例记录，从问题、约束到关键决策与验证方式。
 - **分享入口**：`/archive#play=<项目标识>` 打开演示，`/archive#read=<内容标识>` 打开文章。
 
 技术栈：Next.js 16 App Router、React 19、TypeScript、Tailwind CSS 4 和 Motion。字体使用本地 Inter、JetBrains Mono、Source Serif 4，构建无需从字体服务下载资源。
@@ -63,7 +63,7 @@ npm run check:projects
 
 - 改了 `portfolio.ts` 里的版本、阶段或核对日期之后；
 - 收到项目的新发行版通知，想确认站点是不是该跟进了；
-- 发布或改写案例页（例如 `/work/artifact-gateway`）引用的事实之前，确认版本号和发行日期还对得上。
+- 发布或改写案例页（例如 `/work/arka`）引用的事实之前，确认版本号和发行日期还对得上。
 
 退出码：`0` 表示全部一致，`1` 表示发现漂移（表格下方会列出每一处差异），`2` 表示网络错误、GitHub 限流或仓库不可见，没能完成核对。匿名请求的 GitHub 配额是每小时 60 次，需要时设置 `GITHUB_TOKEN` 提高配额：
 

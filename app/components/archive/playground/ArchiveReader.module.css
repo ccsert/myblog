@@ -11,7 +11,7 @@
 }
 .reader[data-entry='omz-pm'] { --accent: #e5ff5b; --accent-ink: #435500; }
 .reader[data-entry='DocBabel'] { --accent: #c0b3ed; --accent-ink: #62428c; }
-.reader[data-entry='artifact-gateway'] { --accent: #dce5d1; --accent-ink: #3d6045; }
+.reader[data-entry='arka'] { --accent: #dce5d1; --accent-ink: #3d6045; }
 .reader[data-entry='opencode-review-gitea'] { --accent: #ef9b76; --accent-ink: #963c1d; }
 .reader[open] { display: flex; flex-direction: column; }
 .reader::backdrop { background: #10140f80; backdrop-filter: blur(3px); transition: background-color 180ms ease; }

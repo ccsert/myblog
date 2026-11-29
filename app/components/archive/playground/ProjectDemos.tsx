@@ -106,25 +106,25 @@ export function DocumentDemo() {
 }
 
 const PROTOCOLS = [
-  { name: 'npm', label: 'REGISTRY PROTOCOL', command: 'npm install example-package --registry https://packages.example/npm/', client: 'npm 客户端', kind: '包的元数据与 tarball' },
-  { name: 'OCI', label: 'DISTRIBUTION SPEC', command: 'docker pull packages.example/team/example:1.0', client: 'OCI 客户端', kind: '镜像 manifest 与 blob' },
-  { name: 'PyPI', label: 'SIMPLE API', command: 'pip install example-package --index-url https://packages.example/pypi/simple/', client: 'pip 客户端', kind: '包的索引与分发文件' },
+  { name: 'npm', label: 'REGISTRY PROTOCOL', command: 'npm install example-pkg --registry https://arka.example/repository/npm-group/', client: 'npm 客户端', kind: '包的元数据与 tarball' },
+  { name: 'OCI', label: 'DISTRIBUTION SPEC', command: 'docker pull arka.example/team/example:1.0', client: 'OCI 客户端', kind: '镜像 manifest 与 blob' },
+  { name: 'PyPI', label: 'SIMPLE API', command: 'pip install example-pkg --index-url https://arka.example/repository/pypi-group/simple/', client: 'pip 客户端', kind: '包的索引与分发文件' },
 ] as const;
 
 export function ProtocolTeaser() {
   return <div className={styles.protocolTeaser}>{PROTOCOLS.map(protocol => <div key={protocol.name}><strong>{protocol.name}</strong><span>{protocol.label}</span></div>)}</div>;
 }
 
-export function GatewayDemo() {
+export function ArkaDemo() {
   const [protocolIndex, setProtocolIndex] = useState(0);
   const [step, setStep] = useState(0);
   const [cached, setCached] = useState(false);
   const protocol = PROTOCOLS[protocolIndex];
   const steps = [
-    { name: '客户端', detail: `${protocol.client} 继续使用熟悉的命令。这次观察其中一份不可变制品的读取。` },
-    { name: 'Gateway', detail: cached ? '网关找到有效缓存，这一份制品内容可以直接从对象存储读取。' : '这份制品还没有缓存，网关需要向配置的上游仓库请求内容。' },
-    { name: cached ? '对象存储' : '上游仓库', detail: cached ? '从 S3 兼容存储读取已校验的字节，这次制品内容读取无需回源。' : '从上游取得制品内容，通过校验后写入对象存储，为后续读取留下缓存。' },
-    { name: '返回结果', detail: cached ? '同一份制品再次返回给客户端。有效缓存让这次内容读取少走了一次上游。' : '制品交还给客户端，缓存也已准备好。再读一次，看看路径有什么不同。' },
+    { name: '客户端', detail: `${protocol.client} 继续沿用熟悉的原生命令和 /repository/ 路径。这次观察一份不可变制品的读取。` },
+    { name: 'Arka', detail: cached ? '微内核完成鉴权与安全隔离检查，命中有效缓存并签发短期 302 预签名地址。' : '这份制品尚未缓存，Arka 通过 singleflight 合并并发请求并向配置的代理上游拉取。' },
+    { name: cached ? '对象存储' : '上游仓库', detail: cached ? '客户端直接从 S3 / RustFS 对象存储读取已校验字节，不占用应用内存，也无需回源。' : '流式计算 SHA-256 摘要并去重写入对象存储，同时登记元数据与异步安全扫描。' },
+    { name: '返回结果', detail: cached ? '同一份制品零拷贝返回给客户端。有效缓存与 302 卸载让这次读取省下一次上游请求。' : '制品交还给客户端，缓存也已就绪。再读一次，看看缓存命中后的路径有什么不同。' },
   ];
   return <div className={styles.gatewayDemo}>
     <div className={styles.protocolTabs} role="group" aria-label="选择原生协议">{PROTOCOLS.map((item, index) => <button key={item.name} type="button" aria-pressed={index === protocolIndex} onClick={() => { setProtocolIndex(index); setStep(0); }}>{item.name}</button>)}</div>
@@ -133,7 +133,7 @@ export function GatewayDemo() {
     <div className={styles.cacheChoices} role="group" aria-label="制品缓存场景"><button type="button" aria-pressed={!cached} onClick={() => { setCached(false); setStep(0); }}>首次读取</button><button type="button" aria-pressed={cached} onClick={() => { setCached(true); setStep(0); }}>缓存命中</button></div>
     <div className={styles.requestSteps} data-cached={cached} role="group" aria-label="请求路径">{steps.map((item, index) => <button key={index} type="button" aria-pressed={index === step} data-complete={index < step} onClick={() => setStep(index)}><span>0{index + 1}</span><strong>{item.name}</strong>{index < 3 && <ArrowRight size={18} aria-hidden="true" />}</button>)}<span className={styles.requestProgress} style={{ transform: `scaleX(${step / 3})` }} aria-hidden="true" /></div>
     <p className={styles.requestDetail} role="status"><span key={`${protocolIndex}-${cached}-${step}`}>{steps[step].detail}</span></p>
-    <div className={styles.requestOutcome} data-complete={step === 3}><span>本次制品内容回源</span><strong>{step === 3 ? `${cached ? 0 : 1} 次` : '—'}</strong><small>{step === 3 ? (cached ? '有效缓存，路径更短' : '缓存已就绪') : `${step + 1} / 4 步`}</small></div>
+    <div className={styles.requestOutcome} data-complete={step === 3}><span>本次制品内容回源</span><strong>{step === 3 ? `${cached ? 0 : 1} 次` : '—'}</strong><small>{step === 3 ? (cached ? '有效缓存，302 直出' : '缓存已就绪') : `${step + 1} / 4 步`}</small></div>
     <button type="button" className={styles.textAction} onClick={() => { if (step < 3) setStep(step + 1); else { setCached(!cached); setStep(0); } }}>{step < 3 ? '跟随这次请求' : cached ? '重新体验首次读取' : '再读一次，看看缓存'}<ArrowRight size={19} aria-hidden="true" /></button>
   </div>;
 }

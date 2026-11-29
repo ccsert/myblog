@@ -21,7 +21,7 @@ export const ARCHIVE_STORIES: Readonly<Record<string, ArchiveStory>> = {
       { title: '备份与写入', detail: '保留时间戳备份，再原子替换；需要时可以恢复。' },
     ],
     tradeoff: '多了一步确认，换来的是看得懂的变化和找得回的旧配置。主题再多，写配置的那一下本身也是体验的一部分。',
-    connections: { 'artifact-gateway': '继续看另一个工具怎样保留用户熟悉的操作习惯。', 'github-first-llm-wiki': '从配置备份，继续看知识内容的来源与修改历史。' },
+    connections: { 'arka': '继续看另一个工具怎样保留用户熟悉的操作习惯。', 'github-first-llm-wiki': '从配置备份，继续看知识内容的来源与修改历史。' },
   },
   'DocBabel': {
     takeaway: '翻译是核心能力，围绕它的任务状态、术语和产物管理决定了工作流是否连贯。',
@@ -34,20 +34,20 @@ export const ARCHIVE_STORIES: Readonly<Record<string, ArchiveStory>> = {
       { title: '保存产物', detail: '在文件库管理产物，下载结果并维护术语。' },
     ],
     tradeoff: '自托管意味着部署和资产也得自己管。单容器、Compose 和离线安装包对应不同环境；离线 profile 把“要准备哪些东西”变成一份可以检查的清单。',
-    connections: { 'github-first-llm-wiki': '翻译产物如何继续进入有来源的知识积累。', 'artifact-gateway': '从离线资产，继续看制品内容怎样被保存和分发。' },
+    connections: { 'github-first-llm-wiki': '翻译产物如何继续进入有来源的知识积累。', 'arka': '从离线资产，继续看制品内容怎样被保存、扫描与分发。' },
   },
-  'artifact-gateway': {
-    takeaway: '让客户端继续使用原生协议，把统一放在仓库状态与存储职责上。',
-    sceneTitle: '同一套基础设施，接住不同工具的请求。',
-    scene: '镜像、语言包与普通文件各有自己的客户端。Artifact Gateway 保留这些原生入口，通过 Hosted、Proxy 和 Group 表达仓库形态，再把状态协调和制品字节交给各自的存储层。',
-    figureTitle: '入口汇合之后，状态与字节各有去处。',
+  'arka': {
+    takeaway: '用格式无关的微内核守住架构边界，把 26 种客户端协议留给插件，把状态和字节各归其位。',
+    sceneTitle: '换掉几 GB 的 JVM 制品库，但不让一条 CI 流水线停下来。',
+    scene: '镜像、语言包、系统软件源和 AI 模型各有自己的原生客户端。Arka 通过 SPI 插件承接 26 种格式并保留 Nexus 3 的 /repository/{repo}/... 路径约定，用 PostgreSQL 管状态、锁与搜索，用 S3 / RustFS / Azure Blob 或本地代理卸载保存和分发校验后的字节。',
+    figureTitle: '多协议汇入微内核，控制面与字节面各走各的路。',
     steps: [
-      { title: '原生客户端', detail: 'OCI、Maven、npm、PyPI、Go、Conan、Cargo 与 Raw。' },
-      { title: 'Gateway', detail: '承接仓库访问，组织 Hosted、Proxy 与 Group。' },
-      { title: '职责分开', detail: 'PostgreSQL 协调状态；S3 兼容存储保存已校验字节。' },
+      { title: '26 种原生协议', detail: 'Maven、npm、PyPI、OCI、Go、Cargo、APT、RPM、Hugging Face 等插件彼此隔离。' },
+      { title: '格式无关微内核', detail: '统一处理 Hosted / Proxy / Group、RBAC / CSEL 策略、路由规则与 Nexus 3 迁移对账。' },
+      { title: '双层落盘与卸载', detail: 'PostgreSQL 负责事务、队列与检索；对象存储支持 SHA-256 去重与 302 预签名直出。' },
     ],
-    tradeoff: '保留原生协议，就得逐个处理各协议的细节。所以已经可用的、APT 与 NuGet 这样还在预览的、以及只在路线图上的，都会分开标注。单节点还是拆角色部署可以按需选，但真实环境的性能还得在真实环境里测。',
-    connections: { 'linux-runtime': '从一个服务镜像，继续追踪它在运行时里的边界。', 'network-paths': '当请求经过网关，怎样验证它实际走过的路径。' },
+    tradeoff: '坚持微内核零格式分支，靠 archtest 在编译测试期拦截越界依赖；代价是新增协议时必须把差异收敛在插件与 SPI 契约里，同时用 26/26 官方 CLI 矩阵和真实 Nexus 3 实机切换脚本兜住兼容性。',
+    connections: { 'linux-runtime': '从一个服务镜像，继续追踪它在运行时里的边界。', 'network-paths': '当客户端经过代理与 302 卸载，怎样验证它实际走过的路径。' },
   },
   'opencode-review-gitea': {
     takeaway: '让反馈回到 PR 与具体代码行，审查范围和结论都能被继续处理。',
@@ -86,7 +86,7 @@ export const ARCHIVE_STORIES: Readonly<Record<string, ArchiveStory>> = {
       { title: '现场证据', detail: '结合 status、netcheck 与双向抓包核对判断。' },
     ],
     tradeoff: '有用的排障记录，既写清已知，也写清未知。证据不够的判断先标成假设，后面的观察才能明确地支持或推翻它。',
-    connections: { 'artifact-gateway': '把路径问题放回一个真实的制品访问入口。', 'linux-runtime': '继续拆分运行环境里不同层次的职责。' },
+    connections: { 'arka': '把路径问题放回一个真实的制品访问与 302 卸载入口。', 'linux-runtime': '继续拆分运行环境里不同层次的职责。' },
   },
   'voice-turns': {
     takeaway: '一次打断会同时影响播放、待播放音频和对话历史。',
@@ -112,6 +112,6 @@ export const ARCHIVE_STORIES: Readonly<Record<string, ArchiveStory>> = {
       { title: '启动契约', detail: '沿 OCI 配置追踪运行时需要的约定。' },
     ],
     tradeoff: '这条路线给的是一张按职责划分的地图。真要研究具体实现，还得把规范、镜像层、文件系统和运行时分别对照，别拿一层的说明去解释整个系统。',
-    connections: { 'artifact-gateway': '看一个服务怎样提供单节点与拆分角色两种组织方式。', 'DocBabel': '从运行环境继续看在线与离线部署的资产准备。' },
+    connections: { 'arka': '看一个单二进制服务怎样拆离扫描器边车与多层存储职责。', 'DocBabel': '从运行环境继续看在线与离线部署的资产准备。' },
   },
 };

@@ -260,9 +260,9 @@
 
 .projectItem[data-project='omz-pm'] { --project-color: #dfff63; }
 .projectItem[data-project='DocBabel'] { --project-color: #c7baf1; }
-.projectItem[data-project='artifact-gateway'] { --project-color: #f4f1e9; }
+.projectItem[data-project='arka'] { --project-color: #f4f1e9; }
 .projectItem[data-project='opencode-review-gitea'] { --project-color: #ff5834; }
-:global(html[data-theme='light']) .projectItem[data-project='artifact-gateway'] { --project-color: #8a8d80; }
+:global(html[data-theme='light']) .projectItem[data-project='arka'] { --project-color: #8a8d80; }
 
 .projectItem::before {
   content: '';

@@ -114,7 +114,7 @@ def archive() -> Image.Image:
         draw.text((MARGIN_X, y), line, font=body, fill=TEXT_SECONDARY)
         y += 48
 
-    footer(draw, "omz-pm · DocBabel · Artifact Gateway · OpenCode Review")
+    footer(draw, "omz-pm · DocBabel · Arka · OpenCode Review")
     return image
 
 

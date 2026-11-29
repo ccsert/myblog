@@ -7,10 +7,10 @@ import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { KNOWLEDGE_SIGNALS, PORTFOLIO_PROJECTS } from '@/app/lib/content/portfolio';
 import styles from './SignalObservatory.module.css';
 
-const project = PORTFOLIO_PROJECTS.find(item => item.slug === 'artifact-gateway')!;
+const project = PORTFOLIO_PROJECTS.find(item => item.slug === 'arka')!;
 const note = KNOWLEDGE_SIGNALS[0];
 const SIGNALS = [
-  { label: '构建', code: 'BUILD', title: project.title, hint: '一个入口，连接原生协议与不可变字节。', path: `/home/visitor/projects/${project.slug}.md` },
+  { label: '构建', code: 'BUILD', title: project.title, hint: '一个 Go 微内核，原生承接 26 种包协议与不可变字节。', path: `/home/visitor/projects/${project.slug}.md` },
   { label: '思考', code: 'THINK', title: note.title, hint: '如果知识可以像代码一样持续演进？', path: `/home/visitor/knowledge/${note.slug}.md` },
   { label: '动手', code: 'PLAY', title: '个人实验场', hint: '四件作品，各有一个可以直接上手的小实验。', path: null },
 ] as const;
