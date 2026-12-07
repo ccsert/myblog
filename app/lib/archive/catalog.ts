@@ -1,6 +1,6 @@
-import { KNOWLEDGE_SIGNALS, PORTFOLIO_PROJECTS } from '../content/portfolio';
+import { PORTFOLIO_PROJECTS } from '../content/portfolio';
 
-export type ArchiveKind = 'project' | 'note';
+export type ArchiveKind = 'project';
 export type ArchiveFilter = 'all' | ArchiveKind;
 
 export interface ArchiveEntry {
@@ -14,6 +14,7 @@ export interface ArchiveEntry {
   tags: readonly string[];
   source: string;
   sourceLabel: string;
+  caseStudy: string;
   path: string;
   updated: string;
   points: readonly string[];
@@ -28,73 +29,54 @@ const PROJECT_ANGLES: Record<string, { question: string; perspective: string; ne
     question: '怎样让一个命令行工具，值得放心尝试？',
     perspective: '预览让修改可见，备份让原点可达。把这两件事放在写入之前，试用一个插件或主题就有了清楚的起点与退路。界面带来的信任，最终要由写入路径兑现。',
     nextQuestion: '哪些操作应该先展示结果，再让用户决定是否应用？',
-    related: ['arka', 'github-first-llm-wiki'],
+    related: ['arka', 'opencode-review-gitea'],
   },
   'opencode-review-gitea': {
     question: 'AI 读完代码之后，回答应该落在哪里？',
-    perspective: '行级评论把反馈留在变更发生的地方。完整与增量 diff 则让审查范围成为明确的选择。由此可以讨论的，不只是模型能说什么，还有团队怎样理解、核对与处理它的回应。',
+    perspective: '行级评论把反馈留在变更发生的地方。完整与增量 diff 以及外部草稿模式，让审查范围和提交权成为明确的选择，帮助团队在原生 Forge 里自然接纳 AI 反馈。',
     nextQuestion: '当 AI 进入已有工具链，哪些工作习惯值得保留？',
-    related: ['voice-turns', 'github-first-llm-wiki'],
+    related: ['DocBabel', 'omz-pm'],
   },
   'arka': {
     question: '支持 26 种包协议，为什么内核里一行格式分支都不写？',
     perspective: 'Arka 把客户端兼容性拆成彻底独立的格式插件，微内核只管仓库、制品、资产、内容寻址字节与策略边界，再由自动化架构测试守住边界。客户端继续沿用原生命令甚至原有 /repository/{repo}/... 路径，迁移时不用重写流水线。',
     nextQuestion: '统一一个基础设施，应该统一外部接口，还是统一内核之下的职责模型？',
-    related: ['linux-runtime', 'network-paths'],
+    related: ['DocBabel', 'omz-pm'],
   },
   'DocBabel': {
     question: '从一次 PDF 翻译，到一件产品，中间还缺什么？',
     perspective: '翻译能力之外，任务需要排队、取消与追踪，术语需要维护，产物需要保存和下载。把这些环节连接起来，才形成可持续使用的工作流；离线部署还需要可核验的资产集合。',
     nextQuestion: '当核心能力已经可用，哪一段流程最影响实际使用？',
-    related: ['github-first-llm-wiki', 'arka'],
-  },
-};
-
-const NOTE_ANGLES: Record<string, { question: string; points: string[]; related: string[] }> = {
-  'github-first-llm-wiki': {
-    question: '如果知识也像代码一样，有来源、有检查、有历史？',
-    points: ['保留不可变来源，让内容能够追溯。', '让 Markdown 持续演进，用 Git 保存修改历史。', '用 schema 与确定性检查维护知识层。'],
-    related: ['DocBabel', 'opencode-review-gitea'],
-  },
-  'network-paths': {
-    question: '“能连上”，究竟证明了什么？',
-    points: ['先拆分 underlay、去程路由、回程路由与 NAT。', '区分 direct、Peer Relay 与 DERP 的连接路径。', '在拿到现场证据前，把未验证判断保留为假设。'],
-    related: ['arka', 'linux-runtime'],
-  },
-  'voice-turns': {
-    question: '让 AI 停下来听你说，为什么不只是停掉声音？',
-    points: ['区分 VAD、endpointing、turn detection 与 interruption。', '打断需要同时处理播放和已经生成的音频。', '对话历史需要与用户实际听到的内容保持一致。'],
-    related: ['opencode-review-gitea', 'network-paths'],
-  },
-  'linux-runtime': {
-    question: '容器的边界，究竟由什么组成？',
-    points: ['从 poll / epoll 理解进程怎样等待 I/O。', '把 namespace、cgroup 与 rootfs 放回各自的职责。', '通过 OCI 配置继续追踪运行时的启动契约。'],
-    related: ['arka', 'DocBabel'],
+    related: ['arka', 'opencode-review-gitea'],
   },
 };
 
 const projectOrder = ['omz-pm', 'DocBabel', 'arka', 'opencode-review-gitea'];
 
-export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
-  ...projectOrder.map(slug => {
-    const project = PORTFOLIO_PROJECTS.find(item => item.slug === slug)!;
-    const angle = PROJECT_ANGLES[slug];
-    return {
-      slug, kind: 'project' as const, title: project.title, question: angle.question,
-      summary: project.description, body: project.overview, tags: project.stack,
-      source: project.repositoryUrl, sourceLabel: '查看项目源码', path: `/home/visitor/projects/${slug}.md`,
-      updated: project.updated, points: project.capabilities, perspective: angle.perspective,
-      nextQuestion: angle.nextQuestion, related: angle.related, evidence: project.evidence,
-    };
-  }),
-  ...KNOWLEDGE_SIGNALS.map(note => ({
-    slug: note.slug, kind: 'note' as const, title: note.title, question: NOTE_ANGLES[note.slug].question,
-    summary: note.excerpt, body: note.excerpt, tags: note.tags,
-    source: note.sourceUrl, sourceLabel: note.sourceLabel, path: `/home/visitor/knowledge/${note.slug}.md`,
-    updated: note.indexed, points: NOTE_ANGLES[note.slug].points, perspective: note.boundary,
-    nextQuestion: note.openQuestion, related: NOTE_ANGLES[note.slug].related, evidence: [],
-  })),
-].map((entry, index) => ({ ...entry, number: String(index + 1).padStart(2, '0') }));
+export const ARCHIVE_ENTRIES: ArchiveEntry[] = projectOrder.map((slug, index) => {
+  const project = PORTFOLIO_PROJECTS.find(item => item.slug === slug)!;
+  const angle = PROJECT_ANGLES[slug];
+  return {
+    slug,
+    number: String(index + 1).padStart(2, '0'),
+    kind: 'project' as const,
+    title: project.title,
+    question: angle.question,
+    summary: project.description,
+    body: project.overview,
+    tags: project.stack,
+    source: project.repositoryUrl,
+    sourceLabel: '查看项目源码',
+    caseStudy: project.caseStudy,
+    path: `/home/visitor/projects/${slug}.md`,
+    updated: project.updated,
+    points: project.capabilities,
+    perspective: angle.perspective,
+    nextQuestion: angle.nextQuestion,
+    related: angle.related,
+    evidence: project.evidence,
+  };
+});
 
 export function findArchiveEntry(slug: string | null | undefined) {
   return ARCHIVE_ENTRIES.find(entry => entry.slug === slug);

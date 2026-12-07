@@ -1,9 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import Terminal from '@/app/components/terminal/Terminal';
 import SignalObservatory from './exploration/SignalObservatory';
 import DiscoveryDock from './exploration/DiscoveryDock';
-import { KNOWLEDGE_SIGNALS, PORTFOLIO_PROFILE, PORTFOLIO_PROJECTS, SITE_CONFIG } from '@/app/lib/content/portfolio';
+import { CASE_STUDIES } from '@/app/lib/content/case-studies';
+import { PORTFOLIO_PROFILE, PORTFOLIO_PROJECTS, SITE_CONFIG } from '@/app/lib/content/portfolio';
 import { Command, TerminalHandle } from '@/app/types/terminal';
 import { ArrowDownRight, ArrowUpRight, TerminalSquare } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -36,11 +38,19 @@ export default function Hero() {
   const commands: Command[] = [
     {
       name: 'archive',
-      description: 'Explore the questions behind the projects',
+      description: 'Try interactive project demos in the playground',
       fn: () => {
         rememberHomePosition();
         router.push('/archive', { scroll: false });
         return '正在打开个人实验场…';
+      },
+    },
+    {
+      name: 'blog',
+      description: 'Read full engineering case studies',
+      fn: () => {
+        router.push('/blog');
+        return '正在打开工程博客与完整案例…';
       },
     },
     {
@@ -57,11 +67,6 @@ export default function Hero() {
       name: 'skills',
       description: 'View my skills',
       fn: () => scrollToSection('skills', 'skills'),
-    },
-    {
-      name: 'notes',
-      description: 'Browse the public knowledge index',
-      fn: () => scrollToSection('blog', 'field notes'),
     },
     {
       name: 'contact',
@@ -87,14 +92,14 @@ export default function Hero() {
 
   const welcomeMessage = [
     `${SITE_CONFIG.domain} — developer tools, AI-assisted engineering, self-hosted systems.`,
-    `${PORTFOLIO_PROJECTS.length} public repositories · ${KNOWLEDGE_SIGNALS.length} knowledge signals · session online`,
+    `${PORTFOLIO_PROJECTS.length} public repositories · ${CASE_STUDIES.length} engineering case studies · session online`,
     '',
     'Quick start:',
     '  open <path> — preview a file',
-    '  search protocol — search projects and research notes',
+    '  search protocol — search projects and case studies',
     '  tree — inspect files',
-    '  status — show system health',
-    '  archive — explore the questions behind the projects',
+    '  blog — browse full engineering case studies',
+    '  archive — try interactive project demos',
     '  theme <name> — green · cyan · amber · light',
     '',
     'Tip: → accepts the gray suggestion · Tab completes · ↑/↓ recalls history.',
@@ -114,7 +119,7 @@ export default function Hero() {
             <p className={styles.domains}>Developer tools · AI engineering · Self-hosted systems</p>
             <nav className={styles.shortcuts} aria-label="开始探索">
               <a href="#projects"><b><NumberTicker value={PORTFOLIO_PROJECTS.length} /></b> 公开构建</a>
-              <a href="#blog"><b><NumberTicker value={KNOWLEDGE_SIGNALS.length} duration={1100} /></b> 技术手记</a>
+              <Link href="/blog"><b><NumberTicker value={CASE_STUDIES.length} duration={1100} /></b> 完整案例 <ArrowUpRight size={11} aria-hidden="true" /></Link>
               <ArchiveLink href="/archive" id="hero-playground"><span className="playground-colors" aria-hidden="true"><i /><i /><i /><i /></span> 个人实验场 <ArrowUpRight size={11} aria-hidden="true" /></ArchiveLink>
             </nav>
           </div>

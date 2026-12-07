@@ -13,23 +13,23 @@ const portfolio = await moduleUrl('../content/portfolio.ts');
 const { ARCHIVE_ENTRIES, filterArchiveEntries, archiveEntryFromHash, archiveEntryHref, archiveTerminalHref } = await import(await moduleUrl('./catalog.ts', portfolio));
 const { ARCHIVE_STORIES } = await import(await moduleUrl('./stories.ts'));
 
-test('每条档案及其相关线索都指向真实、唯一的公开内容', () => {
-  assert.equal(ARCHIVE_ENTRIES.length, 8);
+test('每条档案及其相关线索都指向真实、唯一的公开作品与完整案例', () => {
+  assert.equal(ARCHIVE_ENTRIES.length, 4);
   const slugs = new Set(ARCHIVE_ENTRIES.map(entry => entry.slug));
-  assert.equal(slugs.size, 8);
+  assert.equal(slugs.size, 4);
   for (const entry of ARCHIVE_ENTRIES) {
     assert.match(entry.source, /^https:\/\//);
+    assert.match(entry.caseStudy, /^\/work\/[a-z0-9-]+$/);
     assert.ok(entry.points.length > 0);
     assert.ok(entry.related.every(slug => slugs.has(slug) && slug !== entry.slug));
     assert.ok(archiveTerminalHref(entry).includes(encodeURIComponent(entry.path)));
   }
 });
 
-test('搜索同时支持中文、技术名、多关键词与类型筛选', () => {
+test('搜索同时支持中文、技术名与多关键词筛选', () => {
   assert.deepEqual(filterArchiveEntries('all', ' RUST ratatui ').map(entry => entry.slug), ['omz-pm']);
-  assert.deepEqual(filterArchiveEntries('note', '网络').map(entry => entry.slug), ['network-paths']);
-  assert.equal(filterArchiveEntries('project', '网络').length, 0);
-  assert.equal(filterArchiveEntries('note', '  ').length, 4);
+  assert.deepEqual(filterArchiveEntries('project', '制品库').map(entry => entry.slug), ['arka']);
+  assert.equal(filterArchiveEntries('project', '  ').length, 4);
   assert.equal(filterArchiveEntries('all', 'no-such-public-document').length, 0);
 });
 

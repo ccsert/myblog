@@ -13,8 +13,7 @@ const CHAPTERS = [
   { id: 'projects', number: '02', label: '作品' },
   { id: 'about', number: '03', label: '关于' },
   { id: 'skills', number: '04', label: '工具' },
-  { id: 'blog', number: '05', label: '手记' },
-  { id: 'contact', number: '06', label: '联系' },
+  { id: 'contact', number: '05', label: '联系' },
 ] as const;
 
 export default function MissionLog({ children }: { children: ReactNode }) {
@@ -96,7 +95,7 @@ export default function MissionLog({ children }: { children: ReactNode }) {
     scrollToHomeSection(CHAPTERS[next].id, true);
   }}>
     <div className={styles.topCue}>
-      <div><div className={styles.cueKicker}><ChevronDown size={13} aria-hidden="true" /> KEEP EXPLORING</div><p className={styles.cueDescription}>往下是作品、做事方式、常用工具和手记。</p></div>
+      <div><div className={styles.cueKicker}><ChevronDown size={13} aria-hidden="true" /> KEEP EXPLORING</div><p className={styles.cueDescription}>往下是开源作品、做事方式与常用工具。</p></div>
       <div className={styles.keyboardHint} aria-label="使用 J 和 K 键切换章节"><kbd>J</kbd><kbd>K</kbd><span>切换章节</span></div>
     </div>
     <div className={styles.readingLayout}>

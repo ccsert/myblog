@@ -195,7 +195,7 @@ export default function ArchiveReader() {
   return <dialog ref={dialog} className={styles.reader} data-entry={selected?.slug} data-kind={selected?.kind} aria-labelledby="reader-title" onKeyDown={trapFocus} onCancel={event => { event.preventDefault(); closeReader(); }} onClick={event => { if (event.target === event.currentTarget) closeReader(); }}>
     {selected && story && <>
       <header className={styles.readerHeader}>
-        <span className={styles.readerIdentity}><i aria-hidden="true" /><span>{selected.title}</span><small>{selected.kind === 'project' ? 'BUILD' : 'NOTE'} {selected.number}</small></span>
+        <span className={styles.readerIdentity}><i aria-hidden="true" /><span>{selected.title}</span><small>BUILD {selected.number}</small></span>
         <button type="button" className={styles.closeButton} onClick={closeReader} aria-label="关闭档案"><span>返回实验场</span><X size={20} aria-hidden="true" /></button>
       </header>
       <div className={styles.progressTrack} aria-hidden="true"><span ref={progress} /></div>
@@ -209,7 +209,7 @@ export default function ArchiveReader() {
         <div ref={scrollArea} className={styles.readerScroll} tabIndex={0} role="region" aria-label="档案正文" onScroll={updateReading}>
           <article className={styles.article} key={selected.slug}>
             <section ref={node => { sectionNodes.current[0] = node; }} id="reader-overview" tabIndex={-1} className={styles.articleHero}>
-              <div className={styles.articleMeta}><span>{selected.kind === 'project' ? 'PROJECT STUDY' : 'FIELD NOTE'} / {selected.number}</span><span>{selected.updated}</span></div>
+              <div className={styles.articleMeta}><span>PROJECT STUDY / {selected.number}</span><span>{selected.updated}</span></div>
               <h2 ref={articleHeading} tabIndex={-1} id="reader-title">{selected.question}</h2>
               <p className={styles.takeaway}>{story.takeaway}</p>
               <div className={styles.articleTags}>{selected.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
@@ -218,21 +218,24 @@ export default function ArchiveReader() {
               <p className={styles.articleLead}>{selected.body}</p>
               {selected.evidence.length > 0 && <dl className={styles.evidence}>{selected.evidence.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>}
               <section ref={node => { sectionNodes.current[1] = node; }} id="reader-process" tabIndex={-1} className={styles.articleSection}>
-                <span className={styles.sectionKicker}>02 / {selected.kind === 'project' ? 'HOW IT WORKS' : 'READING MAP'}</span>
+                <span className={styles.sectionKicker}>02 / HOW IT WORKS</span>
                 <h3>{story.sceneTitle}</h3><p>{story.scene}</p>
-                <figure className={styles.processFigure}><figcaption>{story.figureTitle}</figcaption><ol>{story.steps.map((step, index) => <li key={step.title}><span className={styles.stepIndex}>0{index + 1}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div>{index < story.steps.length - 1 && <ArrowRight size={18} aria-hidden="true" />}</li>)}</ol><small>{selected.kind === 'project' ? '流程解读 · 基于公开项目能力' : '阅读线索 · 根据本页主题整理'}</small></figure>
-                <h4>{selected.kind === 'project' ? '可以进一步核对的能力' : '带着这几个问题继续读'}</h4>
+                <figure className={styles.processFigure}><figcaption>{story.figureTitle}</figcaption><ol>{story.steps.map((step, index) => <li key={step.title}><span className={styles.stepIndex}>0{index + 1}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div>{index < story.steps.length - 1 && <ArrowRight size={18} aria-hidden="true" />}</li>)}</ol><small>流程解读 · 基于公开项目能力</small></figure>
+                <h4>可以进一步核对的能力</h4>
                 <ul className={styles.capabilities}>{selected.points.map(point => <li key={point}>{point}</li>)}</ul>
               </section>
               <section ref={node => { sectionNodes.current[2] = node; }} id="reader-decisions" tabIndex={-1} className={styles.articleSection}>
-                <span className={styles.sectionKicker}>03 / DECISIONS & CONTEXT</span><h3>{selected.kind === 'project' ? '这个选择，意味着什么。' : '把结论放回它的边界。'}</h3>
-                {selected.kind === 'project' && <p>{selected.perspective}</p>}<p>{story.tradeoff}</p>
-                {selected.kind === 'note' && <p className={styles.boundary}>{selected.perspective}</p>}
+                <span className={styles.sectionKicker}>03 / DECISIONS &amp; CONTEXT</span><h3>这个选择，意味着什么。</h3>
+                <p>{selected.perspective}</p><p>{story.tradeoff}</p>
               </section>
               <section ref={node => { sectionNodes.current[3] = node; }} id="reader-explore" tabIndex={-1} className={styles.articleSection}>
                 <span className={styles.sectionKicker}>04 / KEEP EXPLORING</span>
                 <div className={styles.openQuestion}><CornerDownRight size={22} aria-hidden="true" /><div><span>留一个问题，继续往下走。</span><h3>{selected.nextQuestion}</h3></div></div>
-                <div className={styles.articleSources}><a href={selected.source} target="_blank" rel="noopener noreferrer">{selected.sourceLabel}<ArrowUpRight size={16} aria-hidden="true" /></a><Link href={archiveTerminalHref(selected)}>在终端中继续<ArrowRight size={16} aria-hidden="true" /></Link></div>
+                <div className={styles.articleSources}>
+                  <Link href={selected.caseStudy}>读完整案例<ArrowUpRight size={16} aria-hidden="true" /></Link>
+                  <a href={selected.source} target="_blank" rel="noopener noreferrer">{selected.sourceLabel}<ArrowUpRight size={16} aria-hidden="true" /></a>
+                  <Link href={archiveTerminalHref(selected)}>在终端中继续<ArrowRight size={16} aria-hidden="true" /></Link>
+                </div>
                 <p className={styles.sourceDate}>公开资料快照 · {PUBLIC_EVIDENCE_CHECKED_AT}。能力、版本与细节以原始资料为准。</p>
                 <div className={styles.related}><h4>顺着这条线索，再读一篇。</h4>{selected.related.map(slug => { const entry = findArchiveEntry(slug); return entry ? <EntryLink key={slug} entry={entry} reason={story.connections[slug]} /> : null; })}</div>
               </section>

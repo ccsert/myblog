@@ -5,6 +5,7 @@ import { ArrowUpRight, Circle, ExternalLink, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import MissionSection from '@/app/components/sections/mission/MissionSection';
+import { CASE_STUDIES } from '@/app/lib/content/case-studies';
 import { PORTFOLIO_PROJECTS, PUBLIC_EVIDENCE_CHECKED_AT } from '@/app/lib/content/portfolio';
 import styles from '@/app/components/sections/mission/MissionLog.module.css';
 import { ArchiveLink } from '@/app/components/ArchiveLink';
@@ -23,17 +24,20 @@ export default function Projects() {
       railSubtitle="Public systems"
       eyebrow="// Verified repositories"
       title="想法，已经在运行。"
-      subtitle="四个开源作品。展开看看各自解决什么问题，也可以直接上手试。"
+      subtitle="四个开源作品。每个项目都整理了完整的工程案例博客，也可以直接进实验场动手试。"
       headerAside={(
         <div className={styles.summaryMetrics}>
           <div className={styles.summaryMetric}>
             <span>Selected</span>
             <strong data-accent="true">{String(PORTFOLIO_PROJECTS.length).padStart(2, '0')}</strong>
           </div>
-          <div className={styles.summaryMetric}>
-            <span>Source</span>
-            <strong>Public GitHub</strong>
-          </div>
+          <Link href="/blog" className={`${styles.summaryMetric} ${styles.summaryMetricLink}`}>
+            <span>Case Studies</span>
+            <strong data-accent="true">
+              {String(CASE_STUDIES.length).padStart(2, '0')} 篇博客
+              <ArrowUpRight size={11} aria-hidden="true" />
+            </strong>
+          </Link>
         </div>
       )}
     >
@@ -81,16 +85,24 @@ export default function Projects() {
                 <div className={styles.projectExpandInner}>
                   <div className={styles.projectExpanded} id={contentId} role="region" aria-label={`${project.title} 项目详情`}>
                     <TiltedCard className={styles.projectCover} maxTilt={6}>
-                      <Image src={`/projects/${project.slug}/cover.jpg`} alt="" fill sizes="(max-width: 680px) 100vw, 320px" />
-                      <PixelTransition active={isOpen} />
+                      <Link href={project.caseStudy} className={styles.projectCoverLink} aria-label={`阅读 ${project.title} 完整案例`}>
+                        <Image src={`/projects/${project.slug}/cover.jpg`} alt="" fill sizes="(max-width: 680px) 100vw, 320px" />
+                        <PixelTransition active={isOpen} />
+                      </Link>
                     </TiltedCard>
                     <div className={styles.expandedOverview}>
                       <p>{project.overview}</p>
                       <div className={styles.projectActions}>
-                        <ArchiveLink id={`project-play-${project.slug}`} className={styles.textLink} href={`/archive#play=${project.slug}`}><i className={styles.projectColor} data-project={project.slug} />上手试试 <ExternalLink size={12} aria-hidden="true" /></ArchiveLink>
-                        <ArchiveLink id={`project-read-${project.slug}`} className={styles.textLink} href={`/archive#read=${project.slug}`}>读设计思路 <ExternalLink size={12} aria-hidden="true" /></ArchiveLink>
-                        {'caseStudy' in project ? <Link className={styles.textLink} href={project.caseStudy}>读完整案例 <ArrowUpRight size={12} aria-hidden="true" /></Link> : null}
-                        <a className={styles.textLink} href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">项目源码 <ExternalLink size={12} aria-hidden="true" /></a>
+                        <Link className={styles.caseStudyButton} href={project.caseStudy}>
+                          读完整案例 <ArrowUpRight size={12} aria-hidden="true" />
+                        </Link>
+                        <ArchiveLink id={`project-play-${project.slug}`} className={styles.textLink} href={`/archive#play=${project.slug}`}>
+                          <i className={styles.projectColor} data-project={project.slug} />
+                          上手试试 <ExternalLink size={12} aria-hidden="true" />
+                        </ArchiveLink>
+                        <a className={styles.textLink} href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+                          项目源码 <ExternalLink size={12} aria-hidden="true" />
+                        </a>
                       </div>
                     </div>
                     <div className={styles.expandedCapabilities}>

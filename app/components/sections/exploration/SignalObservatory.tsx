@@ -4,15 +4,39 @@ import { createRef, useEffect, useMemo, useRef, useState } from 'react';
 import AnimatedBeam from '@/app/components/ui/AnimatedBeam';
 import Link from 'next/link';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
-import { KNOWLEDGE_SIGNALS, PORTFOLIO_PROJECTS } from '@/app/lib/content/portfolio';
+import { LATEST_CASE_STUDY } from '@/app/lib/content/case-studies';
+import { PORTFOLIO_PROJECTS } from '@/app/lib/content/portfolio';
 import styles from './SignalObservatory.module.css';
 
 const project = PORTFOLIO_PROJECTS.find(item => item.slug === 'arka')!;
-const note = KNOWLEDGE_SIGNALS[0];
 const SIGNALS = [
-  { label: '构建', code: 'BUILD', title: project.title, hint: '一个 Go 微内核，原生承接 26 种包协议与不可变字节。', path: `/home/visitor/projects/${project.slug}.md` },
-  { label: '思考', code: 'THINK', title: note.title, hint: '如果知识可以像代码一样持续演进？', path: `/home/visitor/knowledge/${note.slug}.md` },
-  { label: '动手', code: 'PLAY', title: '个人实验场', hint: '四件作品，各有一个可以直接上手的小实验。', path: null },
+  {
+    label: '构建',
+    code: 'BUILD',
+    title: project.title,
+    hint: '一个 Go 微内核，原生承接 26 种包协议与不可变字节。',
+    path: `/home/visitor/projects/${project.slug}.md`,
+    href: null,
+    cta: '读取这份档案',
+  },
+  {
+    label: '博客',
+    code: 'BLOG',
+    title: LATEST_CASE_STUDY.shortTitle,
+    hint: '最新完整案例：记录微内核约束、近期企业级演进与零新增依赖取舍。',
+    path: null,
+    href: LATEST_CASE_STUDY.href,
+    cta: '读完整案例',
+  },
+  {
+    label: '动手',
+    code: 'PLAY',
+    title: '个人实验场',
+    hint: '四件作品，各有一个可以直接上手的小实验。',
+    path: null,
+    href: '/archive',
+    cta: '进入个人实验场',
+  },
 ] as const;
 
 export default function SignalObservatory({ onOpenDocument }: { onOpenDocument: (path: string) => void }) {
@@ -92,11 +116,13 @@ export default function SignalObservatory({ onOpenDocument }: { onOpenDocument: 
           <p>{signal.hint}</p>
         </div>
         {signal.path ? (
-          <button type="button" className={styles.openSignal} onClick={() => onOpenDocument(signal.path!)}>
-            读取这份档案 <ArrowUpRight size={14} aria-hidden="true" />
+          <button type="button" className={styles.openSignal} onClick={() => onOpenDocument(signal.path)}>
+            {signal.cta} <ArrowUpRight size={14} aria-hidden="true" />
           </button>
         ) : (
-          <Link className={styles.openSignal} href="/archive">进入个人实验场 <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <Link className={styles.openSignal} href={signal.href!}>
+            {signal.cta} <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         )}
       </div>
       <button type="button" className={styles.motionToggle} aria-label={paused ? '播放轨道动画' : '暂停轨道动画'} aria-pressed={paused} onClick={() => { setPulse(0); setPaused(value => !value); }}>

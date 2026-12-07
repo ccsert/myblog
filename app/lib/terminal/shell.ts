@@ -1,7 +1,7 @@
 import { isSiteTheme, SiteTheme } from '@/app/lib/theme';
+import { CASE_STUDIES } from '@/app/lib/content/case-studies';
 import {
   CAPABILITY_GROUPS,
-  KNOWLEDGE_SIGNALS,
   PORTFOLIO_PROFILE,
   PORTFOLIO_PROJECTS,
   PUBLIC_EVIDENCE_CHECKED_AT,
@@ -115,19 +115,19 @@ const PROJECT_FILE_ENTRIES = Object.fromEntries(PORTFOLIO_PROJECTS.map(project =
   },
 ])) as Record<string, VirtualEntry>;
 
-const KNOWLEDGE_FILE_ENTRIES = Object.fromEntries(KNOWLEDGE_SIGNALS.map(signal => [
-  `${HOME_DIRECTORY}/knowledge/${signal.slug}.md`,
+const BLOG_FILE_ENTRIES = Object.fromEntries(CASE_STUDIES.map(study => [
+  `${HOME_DIRECTORY}/blog/${study.slug}.md`,
   {
     type: 'file',
     content: [
-      `# ${signal.title}`,
+      `# ${study.title}`,
       '',
-      signal.excerpt,
+      study.summary,
       '',
-      `Open question: ${signal.openQuestion}`,
-      `Indexed: ${signal.indexed}`,
-      `Source: ${signal.sourceLabel} · ${signal.sourceUrl}`,
-      `Boundary: ${signal.boundary}`,
+      `Project: ${study.projectName}`,
+      `Category: ${study.category}`,
+      `Published: ${study.publishedAt}`,
+      `Read online: ${SITE_CONFIG.url}${study.href}`,
     ].join('\n'),
   },
 ])) as Record<string, VirtualEntry>;
@@ -147,9 +147,9 @@ const VIRTUAL_FILE_SYSTEM: Record<string, VirtualEntry> = {
       '',
       PORTFOLIO_PROFILE.headline,
       '',
-      `${PORTFOLIO_PROJECTS.length} public systems · ${KNOWLEDGE_SIGNALS.length} public-safe knowledge signals`,
+      `${PORTFOLIO_PROJECTS.length} public systems · ${CASE_STUDIES.length} engineering case studies`,
       '',
-      'Try `open projects/arka.md`, `cd knowledge`, `search protocol`, or `help`.',
+      'Try `open projects/arka.md`, `cd blog`, `search protocol`, or `help`.',
     ].join('\n'),
   },
   [`${HOME_DIRECTORY}/about.txt`]: {
@@ -168,17 +168,17 @@ const VIRTUAL_FILE_SYSTEM: Record<string, VirtualEntry> = {
   },
   [`${HOME_DIRECTORY}/projects`]: { type: 'directory' },
   ...PROJECT_FILE_ENTRIES,
+  [`${HOME_DIRECTORY}/blog`]: { type: 'directory' },
+  ...BLOG_FILE_ENTRIES,
   [`${HOME_DIRECTORY}/skills`]: { type: 'directory' },
   [`${HOME_DIRECTORY}/skills/stack.txt`]: {
     type: 'file',
     content: CAPABILITY_GROUPS.map(group => `${group.category}: ${group.items.join(', ')}`).join('\n'),
   },
-  [`${HOME_DIRECTORY}/knowledge`]: { type: 'directory' },
-  ...KNOWLEDGE_FILE_ENTRIES,
   [`${HOME_DIRECTORY}/docs`]: { type: 'directory' },
   [`${HOME_DIRECTORY}/docs/commands.md`]: {
     type: 'file',
-    content: 'Command Reference\nUse help for the complete list. Try open, search, tree, grep, status, neofetch, and theme.',
+    content: 'Command Reference\nUse help for the complete list. Try open, search, tree, grep, status, neofetch, blog, and theme.',
   },
   [`${HOME_DIRECTORY}/docs/architecture.md`]: {
     type: 'file',
@@ -190,7 +190,7 @@ const VIRTUAL_FILE_SYSTEM: Record<string, VirtualEntry> = {
       'Content Evidence Policy',
       '',
       `Public repository facts checked: ${PUBLIC_EVIDENCE_CHECKED_AT}`,
-      'Private Wiki material is reduced to public-safe themes and source boundaries.',
+      'Every public build ships with a verifiable repository and a full engineering case study.',
       'Draft conversations, secrets, temporary addresses, and unverified outcomes stay private.',
     ].join('\n'),
   },
@@ -208,35 +208,34 @@ const PROJECT_PREVIEWS = Object.fromEntries(PORTFOLIO_PROJECTS.map(project => {
     stack: project.stack,
     overview: project.overview,
     evidence: project.evidence,
-    href: project.repositoryUrl,
+    href: project.caseStudy,
     sectionId: 'projects',
   }];
 })) as Record<string, PreviewDocument>;
 
-const KNOWLEDGE_PREVIEWS = Object.fromEntries(KNOWLEDGE_SIGNALS.map(signal => {
-  const path = `${HOME_DIRECTORY}/knowledge/${signal.slug}.md`;
+const BLOG_PREVIEWS = Object.fromEntries(CASE_STUDIES.map(study => {
+  const path = `${HOME_DIRECTORY}/blog/${study.slug}.md`;
   return [path, {
     path,
-    title: signal.title,
-    description: signal.excerpt,
-    status: 'Indexed',
-    stage: signal.state === 'system' ? 'Knowledge system' : 'Research map',
-    updated: signal.indexed,
-    stack: signal.tags,
-    overview: `${signal.openQuestion} ${signal.boundary}`,
+    title: study.shortTitle,
+    description: study.summary,
+    status: 'Published',
+    stage: study.category,
+    updated: study.publishedAt,
+    stack: study.stackItems,
+    overview: study.lede,
     evidence: [
-      { label: 'Source', value: signal.sourceLabel },
-      { label: 'Visibility', value: 'Public-safe summary' },
-      { label: 'State', value: signal.state },
+      { label: 'Reading', value: study.readingTime },
+      { label: 'Project', value: study.projectName },
+      { label: 'Route', value: study.href },
     ],
-    href: signal.sourceUrl,
-    sectionId: 'blog',
+    href: study.href,
   }];
 })) as Record<string, PreviewDocument>;
 
 const PREVIEW_DOCUMENTS: Record<string, PreviewDocument> = {
   ...PROJECT_PREVIEWS,
-  ...KNOWLEDGE_PREVIEWS,
+  ...BLOG_PREVIEWS,
   [`${HOME_DIRECTORY}/skills/stack.txt`]: {
     path: `${HOME_DIRECTORY}/skills/stack.txt`,
     title: 'Technical Stack',
@@ -244,8 +243,8 @@ const PREVIEW_DOCUMENTS: Record<string, PreviewDocument> = {
     status: 'Current',
     stage: 'Toolkit',
     updated: PUBLIC_EVIDENCE_CHECKED_AT,
-    stack: ['Go', 'Rust', 'TypeScript', 'Python', 'React', 'Docker', 'PostgreSQL', 'Kubernetes', 'Linux'],
-    overview: 'Capabilities are grouped by public builds, the core toolbox visible on the GitHub profile, and active knowledge-map research. They are not proficiency scores.',
+    stack: ['Java', 'Go', 'Rust', 'TypeScript', 'Python', 'React', 'Docker', 'PostgreSQL', 'Kubernetes', 'Linux'],
+    overview: 'Capabilities are grouped by public builds, backend and middleware tooling, and ongoing systems exploration. They are not proficiency scores.',
     sectionId: 'skills',
   },
   [`${HOME_DIRECTORY}/about.txt`]: {
@@ -848,7 +847,7 @@ export function executeShellCommand(commandName: string, args: string[], context
           'shell     virtual · sandboxed',
           `workspace ${Object.values(VIRTUAL_FILE_SYSTEM).filter(entry => entry.type === 'file').length} documents indexed`,
           `projects  ${PORTFOLIO_PROJECTS.length} public repositories`,
-          `knowledge ${KNOWLEDGE_SIGNALS.length} public-safe signals`,
+          `blogs     ${CASE_STUDIES.length} full engineering case studies`,
           `evidence  checked ${PUBLIC_EVIDENCE_CHECKED_AT}`,
         ].join('\n'),
         outputType: 'info',
@@ -861,7 +860,7 @@ export function executeShellCommand(commandName: string, args: string[], context
           '──────────────────',
           'Builds:   developer tools · self-hosted systems',
           'Focus:    AI-assisted engineering · visible state',
-          'Stack:    Go · Rust · TypeScript · Python · Linux',
+          'Stack:    Java · Go · Rust · TypeScript · Python · Linux',
           'Shell:    /bin/bash (virtual)',
           `Theme:    ${context.theme}`,
           `Evidence: public GitHub · ${PUBLIC_EVIDENCE_CHECKED_AT}`,

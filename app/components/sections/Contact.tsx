@@ -28,7 +28,7 @@ export default function Contact() {
   return (
     <MissionSection
       id="contact"
-      number="06"
+      number="05"
       railTitle="Contact"
       railSubtitle="Open channel"
       eyebrow="// Contact"

@@ -1,0 +1,435 @@
+/* 博客索引页：与完整案例页共享同一套统一画布和四主题质感 */
+
+.page {
+  --blog-radius: 12px;
+  --blog-surface: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  --blog-border: color-mix(in srgb, var(--color-border) 88%, transparent);
+  --blog-border-hover: color-mix(in srgb, var(--color-accent) 34%, var(--color-border));
+  --blog-shadow: 0 18px 42px -28px rgba(0, 0, 0, 0.55);
+  padding: 104px 0 120px;
+}
+
+:global(html[data-theme='light']) .page {
+  --blog-surface: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  --blog-border: color-mix(in srgb, var(--color-border) 86%, transparent);
+  --blog-shadow: 0 16px 36px -24px rgba(17, 36, 26, 0.16);
+}
+
+.shell {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: 36px;
+}
+
+.header {
+  padding-bottom: 12px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.backLink,
+.quickLink,
+.quickLinkAccent {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 12px var(--font-mono);
+  text-decoration: none;
+  transition: border-color 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo), background-color 200ms var(--ease-out-expo);
+}
+
+.backLink,
+.quickLink {
+  border: 1px solid var(--blog-border);
+  background: var(--blog-surface);
+  color: var(--color-text-secondary);
+}
+
+.backLink:hover,
+.quickLink:hover {
+  border-color: var(--blog-border-hover);
+  color: var(--color-accent);
+}
+
+.quickLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quickLinkAccent {
+  border: 1px solid var(--color-accent-20);
+  background: var(--color-accent-10);
+  color: var(--color-accent);
+}
+
+.quickLinkAccent:hover {
+  border-color: var(--color-accent-50);
+  background: var(--color-accent-20);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+.title {
+  margin: 16px 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 64ch;
+  margin: 18px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.featuredSection {
+  margin-top: 44px;
+}
+
+.archiveSection {
+  margin-top: 56px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--blog-border);
+}
+
+.sectionLabel {
+  margin: 0;
+  color: var(--color-text-dim);
+  font: 11.5px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sectionCount {
+  color: var(--color-accent);
+  font: 11.5px var(--font-mono);
+}
+
+.featuredCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  border: 1px solid var(--blog-border);
+  border-radius: var(--blog-radius);
+  background: var(--blog-surface);
+  overflow: hidden;
+  box-shadow: var(--blog-shadow);
+  transition: border-color 220ms var(--ease-out-expo);
+}
+
+.featuredCard:hover {
+  border-color: var(--blog-border-hover);
+}
+
+.featuredCoverLink {
+  display: block;
+  min-height: 100%;
+  background: #090b0a;
+}
+
+.featuredCoverFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out-expo);
+}
+
+.featuredCard:hover .coverImage,
+.postCard:hover .coverImage {
+  transform: scale(1.02);
+}
+
+.featuredBody {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 30px;
+}
+
+.cardMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--color-text-dim);
+  font: 12px var(--font-mono);
+}
+
+.newBadge {
+  padding: 2px 8px;
+  border: 1px solid var(--color-accent-20);
+  border-radius: 999px;
+  background: var(--color-accent-10);
+  color: var(--color-accent);
+  font: 10.5px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.projectKicker {
+  margin-top: 14px;
+  color: var(--color-accent);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.featuredTitle {
+  margin: 8px 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.featuredTitle a,
+.postTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.featuredTitle a:hover,
+.postTitle a:hover {
+  color: var(--color-accent);
+}
+
+.featuredSummary,
+.postSummary {
+  margin: 12px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 3px 9px;
+  border: 1px solid var(--blog-border);
+  border-radius: 999px;
+  background: var(--color-control);
+  color: var(--color-text-secondary);
+  font: 11px var(--font-mono);
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font: 12.5px var(--font-mono);
+  text-decoration: none;
+  transition: border-color 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
+}
+
+.primaryCta {
+  border: 1px solid var(--color-accent-50);
+  background: var(--color-accent-10);
+  color: var(--color-accent);
+}
+
+.primaryCta:hover {
+  background: var(--color-accent-20);
+}
+
+.secondaryCta {
+  border: 1px solid var(--blog-border);
+  color: var(--color-text-secondary);
+}
+
+.secondaryCta:hover {
+  border-color: var(--blog-border-hover);
+  color: var(--color-text-primary);
+}
+
+/* ---------- 更多案例三栏网格 ---------- */
+
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.postCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--blog-border);
+  border-radius: var(--blog-radius);
+  background: var(--blog-surface);
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-out-expo);
+}
+
+.postCard:hover {
+  border-color: var(--blog-border-hover);
+}
+
+.postCoverLink {
+  display: block;
+  background: #090b0a;
+}
+
+.postCoverFrame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.postBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 18px;
+}
+
+.postTitle {
+  margin: 8px 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.postFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--blog-border);
+}
+
+.inlineCta,
+.inlineGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 12.5px var(--font-mono);
+  text-decoration: none;
+  transition: color 180ms var(--ease-out-expo);
+}
+
+.inlineCta {
+  color: var(--color-accent);
+}
+
+.inlineCta:hover {
+  color: var(--color-accent-hover);
+}
+
+.inlineGhost {
+  color: var(--color-text-dim);
+}
+
+.inlineGhost:hover {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 1080px) {
+  .featuredCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featuredCoverFrame {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .postGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 92px 0 84px;
+  }
+
+  .shell {
+    padding-inline: 20px;
+  }
+
+  .featuredBody {
+    padding: 20px;
+  }
+
+  .postGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverImage,
+  .featuredCard,
+  .postCard,
+  .backLink,
+  .quickLink,
+  .quickLinkAccent,
+  .primaryCta,
+  .secondaryCta {
+    transition: none;
+  }
+}

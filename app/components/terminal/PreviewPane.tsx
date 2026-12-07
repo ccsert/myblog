@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Circle, Copy, CornerDownRight, ExternalLink, FileText, TerminalSquare } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, Check, Circle, Copy, CornerDownRight, ExternalLink, FileText, TerminalSquare } from 'lucide-react';
 import { displayPath, getPreviewDocument } from '@/app/lib/terminal/shell';
 import styles from './TerminalWorkbench.module.css';
 
@@ -61,16 +62,27 @@ export default function PreviewPane({ path, onRunCommand, onOpenSection }: Previ
             {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
           </button>
           {document.href ? (
-            <a
-              className={styles.previewAction}
-              href={document.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开公开来源"
-              title="打开公开来源"
-            >
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
+            document.href.startsWith('/') ? (
+              <Link
+                className={styles.previewAction}
+                href={document.href}
+                aria-label="阅读完整案例"
+                title="阅读完整案例"
+              >
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                className={styles.previewAction}
+                href={document.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="打开公开来源"
+                title="打开公开来源"
+              >
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )
           ) : null}
           {document.sectionId ? (
             <button

@@ -13,7 +13,8 @@ import CommandPalette, { PaletteAction } from '@/app/components/terminal/Command
 import PreviewPane from '@/app/components/terminal/PreviewPane';
 import WorkspaceTree from '@/app/components/terminal/WorkspaceTree';
 import { useSiteTheme } from '@/app/components/theme/SiteThemeProvider';
-import { KNOWLEDGE_SIGNALS, PORTFOLIO_PROJECTS, SITE_CONFIG } from '@/app/lib/content/portfolio';
+import { CASE_STUDIES } from '@/app/lib/content/case-studies';
+import { PORTFOLIO_PROJECTS, SITE_CONFIG } from '@/app/lib/content/portfolio';
 import {
   BUILTIN_COMMAND_NAMES,
   BUILTIN_COMMAND_DESCRIPTIONS,
@@ -88,29 +89,30 @@ function parseTerminalSession(raw: string | null): PersistedTerminalSession | nu
 
 const QUICK_COMMANDS = [
   { command: 'help', description: 'Show every available command' },
-  { command: 'archive', description: 'Explore the questions behind the projects' },
+  { command: 'blog', description: 'Browse full engineering case studies' },
+  { command: 'archive', description: 'Try interactive project demos' },
   { command: `open projects/${PORTFOLIO_PROJECTS[0].slug}.md`, description: 'Open a verified public project' },
-  { command: 'search protocol', description: 'Search projects and knowledge signals' },
+  { command: 'search protocol', description: 'Search projects and case studies' },
   { command: 'tree', description: 'Inspect the virtual workspace' },
   { command: 'status', description: 'Show workbench health' },
-  { command: 'neofetch', description: 'Show profile and system context' },
   { command: 'theme cyan', description: 'Change the whole site theme' },
 ] as const;
 
 const PALETTE_ACTIONS: PaletteAction[] = [
-  { command: 'archive', label: 'Open the playground', description: 'Try each project hands-on, then read its notes' },
+  { command: 'blog', label: 'Open engineering blogs', description: 'Read full case studies for every public project' },
+  { command: 'archive', label: 'Open the playground', description: 'Try each project hands-on in the interactive playground' },
   ...PORTFOLIO_PROJECTS.map(project => ({
     command: `open projects/${project.slug}.md`,
     label: `Open ${project.title}`,
     description: project.description,
   })),
-  ...KNOWLEDGE_SIGNALS.map(signal => ({
-    command: `open knowledge/${signal.slug}.md`,
-    label: `Open ${signal.title}`,
-    description: signal.excerpt,
+  ...CASE_STUDIES.map(study => ({
+    command: `open blog/${study.slug}.md`,
+    label: `Blog: ${study.projectName}`,
+    description: study.title,
   })),
   { command: 'open skills/stack.txt', label: 'Open Technical Stack', description: 'Explore current capabilities' },
-  { command: 'search protocol', label: 'Search protocol boundaries', description: 'Fuzzy-search projects and research notes' },
+  { command: 'search protocol', label: 'Search protocol boundaries', description: 'Fuzzy-search projects and case studies' },
   { command: 'tree', label: 'Show workspace tree', description: 'Print every indexed document' },
   { command: 'status', label: 'System status', description: 'Inspect shell and workspace health' },
   { command: 'neofetch', label: 'Profile summary', description: 'Show identity and environment information' },
